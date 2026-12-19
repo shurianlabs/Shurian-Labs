@@ -81,6 +81,38 @@ const PROJECTS: ProjectItem[] = [
       "Panel de administración integrado con facturación y control de stock.",
     ],
   },
+  {
+    id: "gallardo-performance",
+    name: "GallardoPerformance",
+    clientType: "Taller Mecánico & Performance",
+    badge: "Web + Historial por Patente",
+    shortDesc:
+      "Sitio web para taller mecánico con buscador de historial de servicios por patente, panel de gestión privado y contacto directo.",
+    image: "/portfolio/gallardoperformance-home.png",
+    liveUrl: "https://www.gallardoperformance.com.ar/",
+    displayUrl: "gallardoperformance.com.ar",
+    features: [
+      "Consulta online del historial de reparaciones, fechas y kilometrajes ingresando la patente del vehículo.",
+      "Panel privado de administración para registrar servicios, mantenimientos y seguimiento del taller.",
+      "Presentación de servicios mecánicos, ubicación en Google Maps y consultas directas por WhatsApp.",
+    ],
+  },
+  {
+    id: "mayorista-mp",
+    name: "MP Distribuciones",
+    clientType: "Mayorista de Informática B2B",
+    badge: "Catálogo Mayorista B2B",
+    shortDesc:
+      "Plataforma mayorista con catálogo de más de 700 artículos, precios y stock exclusivos para comercios registrados y pedidos online.",
+    image: "/portfolio/mayoristamp-home.png",
+    liveUrl: "https://www.mayoristamp.com.ar/",
+    displayUrl: "mayoristamp.com.ar",
+    features: [
+      "Catálogo mayorista con filtros por rubro, disponibilidad, vista en galería/listado y fichas técnicas.",
+      "Acceso exclusivo para comercios y revendedores con visualización de stock, lista de precios e historial.",
+      "Armado de pedidos online con envío de consultas y coordinación directa por WhatsApp.",
+    ],
+  },
 ];
 
 export default function Portfolio() {
