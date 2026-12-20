@@ -1,26 +1,72 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ArrowRight, Menu, X, MessageCircle } from "lucide-react";
 import Logo from "@/logo";
 
 const NAV_LINKS = [
-  { label: "Páginas que Hicimos", href: "#casos" },
-  { label: "Qué Hacemos", href: "#servicios" },
-  { label: "Cómo Trabajamos", href: "#proceso" },
-  { label: "Preguntas", href: "#faq" },
+  { id: "casos", label: "Páginas que Hicimos", href: "#casos" },
+  { id: "servicios", label: "Qué Hacemos", href: "#servicios" },
+  { id: "proceso", label: "Cómo Trabajamos", href: "#proceso" },
+  { id: "faq", label: "Preguntas", href: "#faq" },
 ];
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16);
+      if (window.scrollY < 160) {
+        setActiveSection("");
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
+      Boolean
+    ) as HTMLElement[];
+
+    if (!("IntersectionObserver" in window) || sections.length === 0) {
+      return () => window.removeEventListener("scroll", onScroll);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-28% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      observer.disconnect();
+    };
+  }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#090D16]/90 backdrop-blur-md border-b border-[#1E293B]">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        scrolled
+          ? "bg-[#090D16]/85 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
+          : "bg-[#090D16]/60 backdrop-blur-md border-b border-transparent"
+      }`}
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
         {/* Left: Logo + Brand */}
         <a
           href="#"
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF] rounded-lg"
           aria-label="Shurian Labs Inicio"
         >
           <div className="flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
@@ -37,25 +83,36 @@ export default function Navbar() {
         </a>
 
         {/* Center: Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-[#94A3B8] hover:text-white transition-colors duration-200"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav
+          aria-label="Navegación principal"
+          className="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/[0.03] border border-white/[0.06]"
+        >
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF] ${
+                  isActive
+                    ? "bg-white/[0.09] text-white"
+                    : "text-[#94A3B8] hover:text-white"
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* Right: CTA Button */}
+        {/* Right: Refined High-Contrast CTA Button */}
         <div className="hidden md:flex items-center">
           <a
             href="#contacto"
-            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#00F5A0] text-[#090D16] font-bold text-sm transition-all duration-200 hover:shadow-[0_0_20px_rgba(0,245,160,0.35)]"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#090D16] hover:bg-slate-100 font-bold text-sm transition-all duration-200 shadow-[0_0_24px_rgba(255,255,255,0.12)] hover:shadow-[0_0_26px_rgba(0,210,255,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]"
           >
-            <MessageCircle className="w-4 h-4" />
+            <span className="w-2 h-2 rounded-full bg-[#00C882]" />
             <span>Consultar</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </a>
@@ -65,34 +122,42 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
-          className="md:hidden p-2.5 rounded-lg bg-[#131B2E] border border-[#1E293B] text-[#94A3B8] hover:text-white"
-          aria-label="Abrir menú"
+          className="md:hidden p-2.5 rounded-xl bg-[#131B2E] border border-white/10 text-[#94A3B8] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]"
+          aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer with strong surface separation */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#131B2E] border-b border-[#1E293B] px-4 py-4 space-y-3">
-          <nav className="flex flex-col space-y-2">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded-lg text-sm font-medium text-[#94A3B8] hover:text-white"
-              >
-                {link.label}
-              </a>
-            ))}
+        <div className="md:hidden bg-[#0C1221]/98 backdrop-blur-2xl border-t border-white/[0.08] border-b border-white/[0.1] px-4 py-5 space-y-4 shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+          <nav className="flex flex-col space-y-1.5" aria-label="Menú móvil">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-white/[0.08] text-white"
+                      : "text-[#94A3B8] hover:text-white hover:bg-white/[0.04]"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
           <a
             href="#contacto"
             onClick={() => setMobileMenuOpen(false)}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#00F5A0] text-[#090D16] font-bold text-sm"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white text-[#090D16] font-bold text-sm shadow-[0_0_20px_rgba(255,255,255,0.12)]"
           >
-            <MessageCircle className="w-4 h-4" />
+            <MessageCircle className="w-4 h-4 text-[#00A86B]" />
             <span>Consultar por WhatsApp</span>
           </a>
         </div>

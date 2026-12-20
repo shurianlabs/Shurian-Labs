@@ -1,4 +1,5 @@
 import { ChevronDown, HelpCircle } from "lucide-react";
+import Reveal from "./Reveal";
 
 const FAQS = [
   {
@@ -32,45 +33,45 @@ export default function Faq() {
   return (
     <section
       id="faq"
-      className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-[#1E293B]"
+      className="py-14 md:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/[0.07]"
     >
       {/* Header */}
-      <div className="text-center mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#131B2E] border border-[#1E293B] text-xs font-semibold text-[#00D2FF] mb-3">
+      <Reveal className="text-center mb-10">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-semibold text-[#00D2FF] mb-3">
           <HelpCircle className="w-3.5 h-3.5 text-[#00F5A0]" />
           <span>Preguntas Frecuentes</span>
         </div>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight [text-wrap:balance]">
           Sacate todas las dudas
         </h2>
-        <p className="text-[#94A3B8] text-sm sm:text-base mt-3">
+        <p className="text-[#94A3B8] text-sm sm:text-base mt-2.5 [text-wrap:balance]">
           Respuestas claras y sin palabras técnicas sobre cómo trabajamos.
         </p>
-      </div>
+      </Reveal>
 
       {/* Native mutually-exclusive <details> accordion */}
-      <div className="space-y-4">
+      <Reveal className="space-y-3.5">
         {FAQS.map((item, idx) => (
           <details
             key={item.id}
             id={item.id}
             name="shurian-faq-accordion"
             open={idx === 0}
-            className="group rounded-2xl bg-[#131B2E] border border-[#1E293B] open:border-[#00D2FF]/60 transition-all duration-200 overflow-hidden"
+            className="agency-card group rounded-2xl border border-white/[0.08] open:border-[#00D2FF]/50 transition-all duration-200 overflow-hidden"
           >
-            <summary className="cursor-pointer select-none p-5 sm:p-6 flex items-center justify-between gap-4 text-left hover:bg-[#090D16]/40 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]">
+            <summary className="cursor-pointer select-none p-5 sm:p-6 flex items-center justify-between gap-4 text-left hover:bg-white/[0.02] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]">
               <span className="font-bold text-white text-base sm:text-lg group-open:text-[#00D2FF] transition-colors duration-200">
                 {item.question}
               </span>
               <ChevronDown className="w-5 h-5 text-[#94A3B8] group-open:text-[#00D2FF] group-open:rotate-180 transition-transform duration-200 shrink-0" />
             </summary>
 
-            <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-[#1E293B]/80 text-[#94A3B8] text-sm sm:text-base leading-relaxed">
+            <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-white/[0.07] text-[#94A3B8] text-sm sm:text-base leading-relaxed">
               {item.answer}
             </div>
           </details>
         ))}
-      </div>
+      </Reveal>
     </section>
   );
 }

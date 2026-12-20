@@ -24,6 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.shurianlabs.com.ar"),
   title: "Shurian Labs — Páginas Web, Sistemas y Automatizaciones para Negocios",
   description:
     "Desarrollamos páginas web, tiendas online y sistemas a medida que ordenan tu negocio, aumentan tus ventas y automatizan tus pedidos por WhatsApp.",
@@ -39,8 +40,25 @@ export const metadata: Metadata = {
     title: "Shurian Labs — Páginas Web, Sistemas y Automatizaciones",
     description:
       "Desarrollamos páginas web, tiendas online y sistemas a medida que ordenan tu negocio y potencian tus ventas.",
+    url: "https://www.shurianlabs.com.ar",
+    siteName: "Shurian Labs",
     type: "website",
     locale: "es_AR",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Shurian Labs — Páginas Web, Tiendas Online y Sistemas a Medida",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shurian Labs — Páginas Web, Sistemas y Automatizaciones",
+    description:
+      "Desarrollamos páginas web, tiendas online y sistemas a medida que ordenan tu negocio y potencian tus ventas.",
+    images: ["/og-image.png"],
   },
   icons: {
     icon: [
