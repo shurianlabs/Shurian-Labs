@@ -85,18 +85,35 @@ details > summary::-webkit-details-marker {
   transform: none;
 }
 
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    animation: heroFadeUp 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: opacity, transform;
+  }
+
   .reveal-item[data-reveal="hidden"] {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translate3d(0, 34px, 0) scale(0.975);
+    will-change: opacity, transform;
   }
 
   .reveal-item[data-reveal="visible"] {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
     transition:
-      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 

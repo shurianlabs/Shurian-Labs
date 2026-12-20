@@ -29,7 +29,8 @@ export default function Reveal({
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
+    // Already scrolled past or clearly in upper/middle viewport on initial load
+    if (rect.top < window.innerHeight * 0.82) {
       setState("visible");
       return;
     }
@@ -39,13 +40,13 @@ export default function Reveal({
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
             setState("visible");
             observer.unobserve(entry.target);
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.14, rootMargin: "0px 0px -10% 0px" }
     );
 
     observer.observe(el);

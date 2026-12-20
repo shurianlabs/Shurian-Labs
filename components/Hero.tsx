@@ -20,7 +20,10 @@ export default function Hero() {
       />
 
       {/* Refined Top Pill with Logo */}
-      <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] mb-7">
+      <div
+        className="hero-enter inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] mb-7"
+        style={{ animationDelay: "0ms" }}
+      >
         <Logo iconOnly className="w-4 h-4" />
         <span className="text-xs sm:text-sm font-medium text-slate-200">
           Páginas Web, Tiendas Online y Sistemas a Medida
@@ -28,7 +31,10 @@ export default function Hero() {
       </div>
 
       {/* Balanced Editorial Headline (no orphan word on 4th line) */}
-      <h1 className="text-4xl sm:text-5xl md:text-[3.75rem] font-extrabold text-white tracking-[-0.03em] leading-[1.08] max-w-4xl mx-auto [text-wrap:balance]">
+      <h1
+        className="hero-enter text-4xl sm:text-5xl md:text-[3.75rem] font-extrabold text-white tracking-[-0.03em] leading-[1.08] max-w-4xl mx-auto [text-wrap:balance]"
+        style={{ animationDelay: "90ms" }}
+      >
         Páginas web y sistemas a medida para{" "}
         <span className="bg-gradient-to-r from-[#00D2FF] via-[#4FE6CF] to-[#00F5A0] bg-clip-text text-transparent">
           vender más y trabajar mejor
@@ -36,13 +42,19 @@ export default function Hero() {
       </h1>
 
       {/* Balanced Subtitle */}
-      <p className="text-base sm:text-lg md:text-xl text-[#94A3B8] max-w-2xl mx-auto mt-6 leading-relaxed [text-wrap:balance]">
+      <p
+        className="hero-enter text-base sm:text-lg md:text-xl text-[#94A3B8] max-w-2xl mx-auto mt-6 leading-relaxed [text-wrap:balance]"
+        style={{ animationDelay: "170ms" }}
+      >
         Diseños modernos para celulares y PC, con integraciones ágiles que
         potencian la presencia y gestión diaria de tu negocio.
       </p>
 
       {/* Primary Actions — surgical accent balance */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-9">
+      <div
+        className="hero-enter flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-9"
+        style={{ animationDelay: "250ms" }}
+      >
         <a
           href="#casos"
           className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-white text-[#090D16] hover:bg-slate-100 font-bold text-base transition-all duration-200 shadow-[0_0_32px_rgba(255,255,255,0.14)] hover:shadow-[0_0_34px_rgba(0,210,255,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]"
@@ -61,7 +73,10 @@ export default function Hero() {
       </div>
 
       {/* 3 Simple Reassurance Points */}
-      <div className="mt-9 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm text-[#94A3B8]">
+      <div
+        className="hero-enter mt-9 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm text-[#94A3B8]"
+        style={{ animationDelay: "330ms" }}
+      >
         <span className="inline-flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-[#00F5A0] shrink-0" />
           Fácil de manejar desde tu celular
@@ -77,7 +92,10 @@ export default function Hero() {
       </div>
 
       {/* Active Clients Showcase Strip — bridges cleanly into Portfolio */}
-      <div className="mt-12 pt-7 border-t border-white/[0.07]">
+      <div
+        className="hero-enter mt-12 pt-7 border-t border-white/[0.07]"
+        style={{ animationDelay: "420ms" }}
+      >
         <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#64748B] mb-4">
           Proyectos activos en producción
         </p>

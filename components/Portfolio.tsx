@@ -250,7 +250,7 @@ export default function Portfolio() {
       </Reveal>
 
       {/* Interactive Category Filters */}
-      <Reveal className="flex flex-wrap items-center justify-center gap-2 mb-10">
+      <Reveal delayMs={80} className="flex flex-wrap items-center justify-center gap-2 mb-10">
         {CATEGORIES.map((cat) => {
           const isActive = activeCategory === cat.id;
           return (
@@ -282,7 +282,7 @@ export default function Portfolio() {
       {/* Curated 2-Column Visual Showcase Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
         {filteredProjects.map((project, idx) => (
-          <Reveal key={project.id} delayMs={(idx % 2) * 80} className="flex">
+          <Reveal key={project.id} delayMs={(idx % 2) * 120} className="flex">
             <article
               onClick={() => setSelected(project)}
               onKeyDown={(e) => {

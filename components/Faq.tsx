@@ -49,29 +49,30 @@ export default function Faq() {
         </p>
       </Reveal>
 
-      {/* Native mutually-exclusive <details> accordion */}
-      <Reveal className="space-y-3.5">
+      {/* Native mutually-exclusive <details> accordion with staggered scroll reveal */}
+      <div className="space-y-3.5">
         {FAQS.map((item, idx) => (
-          <details
-            key={item.id}
-            id={item.id}
-            name="shurian-faq-accordion"
-            open={idx === 0}
-            className="agency-card group rounded-2xl border border-white/[0.08] open:border-[#00D2FF]/50 transition-all duration-200 overflow-hidden"
-          >
-            <summary className="cursor-pointer select-none p-5 sm:p-6 flex items-center justify-between gap-4 text-left hover:bg-white/[0.02] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]">
-              <span className="font-bold text-white text-base sm:text-lg group-open:text-[#00D2FF] transition-colors duration-200">
-                {item.question}
-              </span>
-              <ChevronDown className="w-5 h-5 text-[#94A3B8] group-open:text-[#00D2FF] group-open:rotate-180 transition-transform duration-200 shrink-0" />
-            </summary>
+          <Reveal key={item.id} delayMs={idx * 85}>
+            <details
+              id={item.id}
+              name="shurian-faq-accordion"
+              open={idx === 0}
+              className="agency-card group rounded-2xl border border-white/[0.08] open:border-[#00D2FF]/50 transition-all duration-200 overflow-hidden"
+            >
+              <summary className="cursor-pointer select-none p-5 sm:p-6 flex items-center justify-between gap-4 text-left hover:bg-white/[0.02] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]">
+                <span className="font-bold text-white text-base sm:text-lg group-open:text-[#00D2FF] transition-colors duration-200">
+                  {item.question}
+                </span>
+                <ChevronDown className="w-5 h-5 text-[#94A3B8] group-open:text-[#00D2FF] group-open:rotate-180 transition-transform duration-200 shrink-0" />
+              </summary>
 
-            <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-white/[0.07] text-[#94A3B8] text-sm sm:text-base leading-relaxed">
-              {item.answer}
-            </div>
-          </details>
+              <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-white/[0.07] text-[#94A3B8] text-sm sm:text-base leading-relaxed">
+                {item.answer}
+              </div>
+            </details>
+          </Reveal>
         ))}
-      </Reveal>
+      </div>
     </section>
   );
 }
