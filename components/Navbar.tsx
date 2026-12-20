@@ -36,6 +36,10 @@ export default function Navbar() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (window.scrollY < 160) {
+          setActiveSection("");
+          return;
+        }
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);

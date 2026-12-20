@@ -9,7 +9,7 @@ const SOLUTION_TYPES = [
   "Tienda Online",
   "Sistema de Turnos",
   "Sistema de Gestión",
-  "Automatizar WhatsApp",
+  "Bot de WhatsApp",
   "Asesoramiento",
 ] as const;
 
