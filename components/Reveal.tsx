@@ -20,17 +20,14 @@ export default function Reveal({
     const el = ref.current;
     if (!el) return;
 
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced || !("IntersectionObserver" in window)) {
+    if (!("IntersectionObserver" in window)) {
       setState("visible");
       return;
     }
 
     const rect = el.getBoundingClientRect();
-    // Already scrolled past or clearly in upper/middle viewport on initial load
-    if (rect.top < window.innerHeight * 0.82) {
+    // Already scrolled past or clearly visible in upper viewport on initial load
+    if (rect.top < window.innerHeight * 0.85) {
       setState("visible");
       return;
     }
@@ -46,7 +43,7 @@ export default function Reveal({
           }
         }
       },
-      { threshold: 0.14, rootMargin: "0px 0px -10% 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
     );
 
     observer.observe(el);
