@@ -11,11 +11,11 @@ const CLIENT_STRIP = [
 
 export default function Hero() {
   return (
-    <section className="relative pt-32 pb-10 md:pt-40 md:pb-14 px-4 sm:px-6 max-w-5xl mx-auto text-center">
+    <section className="relative overflow-x-clip pt-32 pb-10 md:pt-40 md:pb-14 px-4 sm:px-6 max-w-5xl mx-auto text-center">
       {/* Subtle focused radial highlight behind headline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[560px] h-[240px] rounded-full bg-gradient-to-r from-[#00D2FF]/[0.11] via-[#00F5A0]/[0.08] to-[#00D2FF]/[0.11] blur-3xl -z-10"
+        className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[min(560px,92vw)] h-[240px] rounded-full bg-gradient-to-r from-[#00D2FF]/[0.11] via-[#00F5A0]/[0.08] to-[#00D2FF]/[0.11] blur-3xl -z-10"
       />
 
       {/* Balanced Editorial Headline */}

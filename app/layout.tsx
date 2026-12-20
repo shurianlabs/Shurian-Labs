@@ -81,15 +81,14 @@ export default function RootLayout({
       className={`dark ${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-[#090D16] text-white font-sans antialiased selection:bg-[#00D2FF] selection:text-[#090D16] relative">
-        {/* Ambient Cyber Glows */}
+        {/* Ambient Cyber Glows (strictly clipped to viewport so mobile never overflows) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[920px] h-[360px] bg-gradient-to-b from-[#00D2FF]/10 via-[#00F5A0]/5 to-transparent blur-3xl -z-10"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed top-[35%] right-[-10%] w-[520px] h-[520px] bg-[#00D2FF]/[0.04] blur-[130px] -z-10"
-        />
+          className="pointer-events-none fixed inset-0 overflow-hidden -z-10"
+        >
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[min(920px,100vw)] h-[360px] bg-gradient-to-b from-[#00D2FF]/10 via-[#00F5A0]/5 to-transparent blur-3xl" />
+          <div className="absolute top-[35%] right-0 w-[min(520px,80vw)] h-[520px] bg-[#00D2FF]/[0.04] blur-[130px]" />
+        </div>
         {children}
       </body>
     </html>

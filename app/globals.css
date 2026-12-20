@@ -10,6 +10,8 @@ html {
   scroll-behavior: smooth;
   background-color: #090D16;
   color: #FFFFFF;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -24,6 +26,7 @@ body {
   background-image: radial-gradient(circle, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Custom Cyber Scrollbar */

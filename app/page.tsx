@@ -10,7 +10,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#090D16] text-white">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#090D16] text-white">
       {/* 1. Navbar */}
       <Navbar />
 
