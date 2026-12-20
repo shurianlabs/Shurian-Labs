@@ -110,13 +110,13 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right: Refined High-Contrast CTA Button */}
+        {/* Right: Gradient CTA Button */}
         <div className="hidden md:flex items-center">
           <a
             href="#contacto"
-            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#090D16] hover:bg-slate-100 font-bold text-sm transition-all duration-200 shadow-[0_0_24px_rgba(255,255,255,0.12)] hover:shadow-[0_0_26px_rgba(0,210,255,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#00F5A0] text-[#090D16] font-bold text-sm transition-all duration-200 shadow-[0_0_20px_rgba(0,210,255,0.22)] hover:shadow-[0_0_26px_rgba(0,245,160,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]"
           >
-            <span className="w-2 h-2 rounded-full bg-[#00C882]" />
+            <MessageCircle className="w-4 h-4" />
             <span>Consultar</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </a>
@@ -159,9 +159,9 @@ export default function Navbar() {
           <a
             href="#contacto"
             onClick={() => setMobileMenuOpen(false)}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white text-[#090D16] font-bold text-sm shadow-[0_0_20px_rgba(255,255,255,0.12)]"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#00F5A0] text-[#090D16] font-bold text-sm shadow-[0_0_20px_rgba(0,210,255,0.22)]"
           >
-            <MessageCircle className="w-4 h-4 text-[#00A86B]" />
+            <MessageCircle className="w-4 h-4" />
             <span>Consultar por WhatsApp</span>
           </a>
         </div>

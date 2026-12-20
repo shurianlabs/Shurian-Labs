@@ -521,9 +521,9 @@ export default function Portfolio() {
                   <a
                     href="#contacto"
                     onClick={() => dialogRef.current?.close()}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-[#090D16] hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-[0_0_24px_rgba(255,255,255,0.14)] transition-all"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#00F5A0] text-[#090D16] font-bold text-xs sm:text-sm shadow-[0_0_20px_rgba(0,210,255,0.22)] hover:shadow-[0_0_28px_rgba(0,245,160,0.4)] transition-all"
                   >
-                    <MessageCircle className="w-4 h-4 text-[#00A86B]" />
+                    <MessageCircle className="w-4 h-4" />
                     <span>Quiero algo así para mi negocio</span>
                   </a>
                 </div>

@@ -57,7 +57,7 @@ export default function Hero() {
       >
         <a
           href="#casos"
-          className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-white text-[#090D16] hover:bg-slate-100 font-bold text-base transition-all duration-200 shadow-[0_0_32px_rgba(255,255,255,0.14)] hover:shadow-[0_0_34px_rgba(0,210,255,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]"
+          className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#00F5A0] text-[#090D16] font-bold text-base transition-all duration-200 shadow-[0_0_24px_rgba(0,210,255,0.25)] hover:shadow-[0_0_34px_rgba(0,245,160,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]"
         >
           <span>Ver Páginas que Hicimos</span>
           <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />

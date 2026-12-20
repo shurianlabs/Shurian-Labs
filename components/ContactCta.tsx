@@ -118,9 +118,9 @@ export default function ContactCta() {
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-white text-[#090D16] hover:bg-slate-100 font-bold text-base transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.14)] hover:shadow-[0_0_32px_rgba(0,245,160,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]"
+              className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-gradient-to-r from-[#00D2FF] to-[#00F5A0] text-[#090D16] font-bold text-base transition-all duration-200 shadow-[0_0_24px_rgba(0,210,255,0.25)] hover:shadow-[0_0_34px_rgba(0,245,160,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF]"
             >
-              <MessageCircle className="w-5 h-5 text-[#00A86B]" />
+              <MessageCircle className="w-5 h-5" />
               <span>Enviar Consulta por WhatsApp</span>
             </button>
           </form>
