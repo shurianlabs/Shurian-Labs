@@ -43,14 +43,11 @@ export default function ContactCta() {
       <Reveal>
         <div className="agency-card rounded-2xl border border-white/[0.1] p-6 sm:p-10">
           <div className="text-center mb-8">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-semibold text-[#00F5A0] mb-3">
-              Presupuesto sin compromiso
-            </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight [text-wrap:balance]">
               ¿Hacemos la página o el sistema para tu negocio?
             </h2>
             <p className="text-sm sm:text-base text-[#94A3B8] mt-2 [text-wrap:balance]">
-              Completá estos datos y hablamos directo por WhatsApp.
+              Completá estos datos y hablamos directo por WhatsApp sin compromiso.
             </p>
           </div>
 

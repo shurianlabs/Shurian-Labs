@@ -1,4 +1,4 @@
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import Reveal from "./Reveal";
 
 const FAQS = [
@@ -37,10 +37,6 @@ export default function Faq() {
     >
       {/* Header */}
       <Reveal className="text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-semibold text-[#00D2FF] mb-3">
-          <HelpCircle className="w-3.5 h-3.5 text-[#00F5A0]" />
-          <span>Preguntas Frecuentes</span>
-        </div>
         <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight [text-wrap:balance]">
           Sacate todas las dudas
         </h2>

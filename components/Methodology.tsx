@@ -28,9 +28,6 @@ export default function Methodology() {
       className="py-16 md:py-24 px-4 sm:px-6 max-w-6xl mx-auto border-t border-[#1E293B]/70"
     >
       <Reveal className="text-center max-w-2xl mx-auto mb-12">
-        <span className="inline-block px-3.5 py-1 rounded-full bg-[#131B2E] border border-[#1E293B] text-xs font-semibold text-[#00F5A0] mb-3">
-          Cómo Trabajamos
-        </span>
         <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
           Un Proceso Claro de Principio a Fin
         </h2>

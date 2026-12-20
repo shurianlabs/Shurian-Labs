@@ -86,10 +86,10 @@ export default function Navbar() {
           </div>
         </a>
 
-        {/* Center: Desktop Nav Links */}
+        {/* Center: Clean Editorial Desktop Nav Links */}
         <nav
           aria-label="Navegación principal"
-          className="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/[0.03] border border-white/[0.06]"
+          className="hidden md:flex items-center gap-7"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
@@ -98,13 +98,19 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "location" : undefined}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF] ${
+                className={`relative py-1 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF] rounded ${
                   isActive
-                    ? "bg-white/[0.09] text-white"
+                    ? "text-white"
                     : "text-[#94A3B8] hover:text-white"
                 }`}
               >
                 {link.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-0.5 h-px bg-gradient-to-r from-[#00D2FF] to-[#00F5A0]"
+                  />
+                )}
               </a>
             );
           })}

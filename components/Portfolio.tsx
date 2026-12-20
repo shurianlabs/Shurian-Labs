@@ -8,7 +8,6 @@ import {
   X,
   CheckCircle2,
   MessageCircle,
-  Sparkles,
 } from "lucide-react";
 import Reveal from "./Reveal";
 
@@ -235,11 +234,8 @@ export default function Portfolio() {
       id="casos"
       className="py-14 md:py-20 px-4 sm:px-6 max-w-6xl mx-auto"
     >
-      {/* Clean Section Header */}
-      <Reveal className="text-center max-w-2xl mx-auto mb-9">
-        <span className="inline-block px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-semibold text-[#00F5A0] mb-3">
-          Trabajos Realizados
-        </span>
+      {/* Clean Editorial Section Header */}
+      <Reveal className="text-center max-w-2xl mx-auto mb-8">
         <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight [text-wrap:balance]">
           Páginas y Sistemas que Hicimos
         </h2>
@@ -249,8 +245,11 @@ export default function Portfolio() {
         </p>
       </Reveal>
 
-      {/* Interactive Category Filters */}
-      <Reveal delayMs={80} className="flex flex-wrap items-center justify-center gap-2 mb-10">
+      {/* Minimal Editorial Category Tabs (no pills) */}
+      <Reveal
+        delayMs={80}
+        className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-b border-white/[0.08] mb-10"
+      >
         {CATEGORIES.map((cat) => {
           const isActive = activeCategory === cat.id;
           return (
@@ -258,22 +257,22 @@ export default function Portfolio() {
               key={cat.id}
               type="button"
               onClick={() => setActiveCategory(cat.id)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF] ${
+              className={`relative pb-3 text-xs sm:text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D2FF] ${
                 isActive
-                  ? "bg-white text-[#090D16] border-white shadow-[0_0_20px_rgba(255,255,255,0.16)]"
-                  : "bg-[#131B2E]/70 text-[#94A3B8] border-white/[0.08] hover:text-white hover:border-white/20"
+                  ? "text-white"
+                  : "text-[#94A3B8] hover:text-white"
               }`}
             >
               <span>{cat.label}</span>
-              <span
-                className={`font-mono text-[11px] px-1.5 py-0.5 rounded-full ${
-                  isActive
-                    ? "bg-[#090D16]/12 text-[#090D16]"
-                    : "bg-white/[0.06] text-slate-400"
-                }`}
-              >
+              <span className="ml-1.5 font-mono text-[11px] text-[#64748B]">
                 {getCategoryCount(cat.id)}
               </span>
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-[#00D2FF] to-[#00F5A0]"
+                />
+              )}
             </button>
           );
         })}
@@ -353,20 +352,16 @@ export default function Portfolio() {
               {/* Clean Card Info */}
               <div className="p-5 sm:p-6 flex flex-col justify-between flex-1">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#00D2FF]/10 text-[#00D2FF] border border-[#00D2FF]/20">
-                      {project.badge}
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-1.5">
+                    <span className="text-[#00D2FF] font-medium">
+                      {project.clientType}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#00F5A0]">
-                      <Sparkles className="w-3 h-3 shrink-0" />
+                    <span className="font-mono text-[11px] text-[#00F5A0]">
                       {project.highlight}
                     </span>
                   </div>
 
-                  <p className="text-xs text-[#94A3B8] font-medium">
-                    {project.clientType}
-                  </p>
-                  <h3 className="text-xl font-bold text-white mt-0.5 group-hover:text-[#00D2FF] transition-colors">
+                  <h3 className="text-xl font-bold text-white group-hover:text-[#00D2FF] transition-colors">
                     {project.name}
                   </h3>
                   <p className="text-sm text-[#94A3B8] mt-2 leading-relaxed">
@@ -408,11 +403,11 @@ export default function Portfolio() {
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Left Column: Studio Framed Preview */}
               <div className="lg:col-span-6 p-5 sm:p-6 bg-gradient-to-br from-[#0D1526] via-[#090D16] to-[#111B30] border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col justify-between gap-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#00D2FF]/10 text-[#00D2FF] border border-[#00D2FF]/25">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-mono uppercase tracking-wider text-[#00D2FF]">
                     {selected.badge}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#00F5A0]">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[#00F5A0]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#00F5A0]" />
                     En producción
                   </span>
@@ -442,10 +437,9 @@ export default function Portfolio() {
                   </div>
                 </div>
 
-                {/* Highlight Pill + Direct Link */}
+                {/* Highlight + Direct Link */}
                 <div className="flex items-center justify-between gap-3 pt-1">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300">
-                    <Sparkles className="w-3.5 h-3.5 text-[#00F5A0]" />
+                  <span className="text-xs font-mono text-slate-300">
                     {selected.highlight}
                   </span>
                   <a

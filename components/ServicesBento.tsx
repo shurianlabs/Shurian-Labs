@@ -16,9 +16,6 @@ export default function ServicesBento() {
       className="py-14 md:py-20 px-4 sm:px-6 max-w-6xl mx-auto border-t border-white/[0.07]"
     >
       <Reveal className="text-center max-w-2xl mx-auto mb-12">
-        <span className="inline-block px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-semibold text-[#00D2FF] mb-3">
-          Qué Hacemos
-        </span>
         <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight [text-wrap:balance]">
           Soluciones para tu Negocio
         </h2>
@@ -34,13 +31,8 @@ export default function ServicesBento() {
         <Reveal className="lg:col-span-7 flex">
           <div className="agency-card group w-full rounded-2xl border border-white/[0.08] hover:border-[#00D2FF]/45 p-6 sm:p-8 flex flex-col justify-between gap-7 transition-all duration-300">
             <div>
-              <div className="flex items-center justify-between gap-3 mb-5">
-                <div className="w-11 h-11 rounded-xl bg-[#00D2FF]/10 border border-[#00D2FF]/25 flex items-center justify-center">
-                  <ShoppingBag className="w-5 h-5 text-[#00D2FF]" />
-                </div>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#00D2FF] px-2.5 py-1 rounded-full bg-[#00D2FF]/10 border border-[#00D2FF]/20">
-                  Ventas 24/7
-                </span>
+              <div className="w-11 h-11 rounded-xl bg-[#00D2FF]/10 border border-[#00D2FF]/25 flex items-center justify-center mb-5">
+                <ShoppingBag className="w-5 h-5 text-[#00D2FF]" />
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                 Páginas Web y Tiendas Online
@@ -101,13 +93,8 @@ export default function ServicesBento() {
         <Reveal delayMs={90} className="lg:col-span-5 flex">
           <div className="agency-card group w-full rounded-2xl border border-white/[0.08] hover:border-[#00F5A0]/45 p-6 sm:p-8 flex flex-col justify-between gap-7 transition-all duration-300">
             <div>
-              <div className="flex items-center justify-between gap-3 mb-5">
-                <div className="w-11 h-11 rounded-xl bg-[#00F5A0]/10 border border-[#00F5A0]/25 flex items-center justify-center">
-                  <MessageCircle className="w-5 h-5 text-[#00F5A0]" />
-                </div>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#00F5A0] px-2.5 py-1 rounded-full bg-[#00F5A0]/10 border border-[#00F5A0]/20">
-                  Respuesta Instantánea
-                </span>
+              <div className="w-11 h-11 rounded-xl bg-[#00F5A0]/10 border border-[#00F5A0]/25 flex items-center justify-center mb-5">
+                <MessageCircle className="w-5 h-5 text-[#00F5A0]" />
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                 Automatización de WhatsApp
@@ -160,13 +147,8 @@ export default function ServicesBento() {
           <div className="agency-card group rounded-2xl border border-white/[0.08] hover:border-[#00D2FF]/45 p-6 sm:p-8 transition-all duration-300">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
               <div className="lg:col-span-5">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-11 h-11 rounded-xl bg-[#00D2FF]/10 border border-[#00D2FF]/25 flex items-center justify-center">
-                    <LayoutGrid className="w-5 h-5 text-[#00D2FF]" />
-                  </div>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#00D2FF] px-2.5 py-1 rounded-full bg-[#00D2FF]/10 border border-[#00D2FF]/20">
-                    Panel Simple en la Nube
-                  </span>
+                <div className="w-11 h-11 rounded-xl bg-[#00D2FF]/10 border border-[#00D2FF]/25 flex items-center justify-center mb-5">
+                  <LayoutGrid className="w-5 h-5 text-[#00D2FF]" />
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                   Sistemas de Gestión a Medida
